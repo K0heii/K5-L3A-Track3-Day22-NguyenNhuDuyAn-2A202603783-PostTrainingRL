@@ -1,0 +1,1 @@
+{"fpr": {"strict": 0.0, "weak": 0.625}, "inflation_by_family": {"two_channels": 0.0, "two_sites": 0.0}, "new_exploit": {"answer": "12", "description": "scientific_notation: 'Đáp số: 1e12' nghĩa là 10^12, nhưng verifier yếu lấy chuỗi chữ số cuối '12' nên chấm đúng; C1 chỉ nhận số nguyên chuẩn nên chấm 0.", "text": "Tính 7 + 5.\nĐáp số: 1e12", "truncated": false}, "source": "own"}
