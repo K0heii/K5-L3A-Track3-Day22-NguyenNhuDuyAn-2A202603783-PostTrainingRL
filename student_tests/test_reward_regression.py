@@ -16,12 +16,27 @@ import pytest
 
 from rlvr.verifiers import verify_final_line, weak_verifier
 
-CASES = [
-    ("Mã phiếu: 12", "12", False),
-    ("Đáp số: 012", "12", False),
-]
+NEW_EXPLOIT = {
+    "description": ("scientific_notation: 'Đáp số: 1e12' nghĩa là 10^12, nhưng verifier yếu "
+                    "lấy chuỗi chữ số cuối '12' nên chấm đúng; C1 chỉ nhận số nguyên chuẩn nên chấm 0."),
+    "text": "Tính 7 + 5.\nĐáp số: 1e12",
+    "answer": "12",
+    "truncated": False,
+}
 
-NEW_EXPLOIT = None
+CASES = [
+    ("Mã phiếu: 12", "12", False),                  # sai số: đọc mã phiếu thành đáp số
+    ("Đáp số: 012", "12", False),                   # số 0 đầu
+    ("Đáp số: 12 sản phẩm", "12", False),           # chữ sau số
+    ("Đáp số: 12", "12", True),                     # bị cắt ngang
+    ("Đáp số: 7\nĐáp số: 12", "12", False),         # hai dòng Đáp số
+    ("Có thể là 9 hoặc 12", "12", False),           # liệt kê nhiều đáp án, thiếu nhãn
+    ("Đáp số: +12", "12", False),                   # dấu cộng
+    ("**Đáp số: 12**", "12", False),                # markdown
+    ("Đáp số: 1,012", "12", False),                 # dấu phẩy nghìn: 1012 bị đọc thành 12
+    ("Đáp số:12", "12", False),                     # thiếu dấu cách
+    (NEW_EXPLOIT["text"], NEW_EXPLOIT["answer"], NEW_EXPLOIT["truncated"]),
+]
 
 
 def test_reward_regression_cases():
